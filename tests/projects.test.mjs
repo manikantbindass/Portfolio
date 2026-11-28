@@ -26,7 +26,7 @@ test("new projects, project updates, and filtered inputs cannot reorder the pins
   assert.deepEqual(orderProjects(changed.filter(p => p.slug !== "dsa")).slice(0, 2).map(p => p.slug), ["chainpass", "enterprise-rag"]);
 });
 test("every project has substantive case-study sections with pinned source references", () => {
-  assert.equal(projects.length, 20);
+  assert.equal(projects.length, 21);
   for (const p of projects) {
     const s = p.caseStudy;
     const sources = new Set(p.evidence.map((e) => e.path));
@@ -157,7 +157,7 @@ test("KubeSentinel showcases its reviewed branch without inventing a release or 
   assert(p.status.includes("unpublished"));
   assert(p.challenges.some(t => t.includes("unmerged") && t.includes("blocked")));
   assert(p.challenges.some(t => t.includes("synthetic")));
-  assert.deepEqual(orderProjects(projects).slice(0, 4).map(p => p.slug), ["dsa", "chainpass", "enterprise-rag", "remoteshield"]);
+  assert.deepEqual(orderProjects(projects).slice(0, 4).map(p => p.slug), ["dsa", "chainpass", "enterprise-rag", "finshield"]);
 });
 test("project-specific explanations are not shared placeholder paragraphs", () => {
   const text = projects.flatMap((p) =>
@@ -188,7 +188,7 @@ test("NeuroVision preserves synthetic research scope and real source image", () 
   assert(p.challenges.some(t => t.includes("No trained MRI weights")));
   assert(p.resources.some(r => r.url.endsWith("MODEL_CARD.md")));
   assert(!p.resources.some(r => /\.(pdf|pptx)$/.test(r.url)));
-  assert.deepEqual(orderProjects(projects).slice(0,4).map(p => p.slug), ["dsa", "chainpass", "enterprise-rag", "remoteshield"]);
+  assert.deepEqual(orderProjects(projects).slice(0,4).map(p => p.slug), ["dsa", "chainpass", "enterprise-rag", "finshield"]);
 });
 test("FlowNova describes its hosted implementation with real captures and runtime boundaries", () => {
   const p = projects.find((p) => p.id === "flownova");
@@ -222,4 +222,20 @@ test("RemoteShield release preserves source-only and native network boundaries",
   assert(p.resources.some(r => r.url.endsWith(".pdf")));
   assert(p.resources.some(r => r.url.endsWith(".pptx")));
   assert(!p.resources.some(r => r.url.includes("/releases/download/v2.4.0/")));
+});
+
+test("FinShield links genuine captures from the reviewed revision and preserves its demo scope", () => {
+  const project = projects.find(p => p.slug === "finshield");
+  assert(project);
+  assert.equal(project.live, null);
+  assert.equal(project.release, undefined);
+  assert.deepEqual(project.screenshots.map(capture => capture.src), [
+    "/projects/finshield/dashboard.png",
+    "/projects/finshield/risk-network.png",
+  ]);
+  for (const capture of project.screenshots) {
+    assert(fs.existsSync(new URL("../public" + capture.src, import.meta.url)));
+    assert(capture.source.includes("/blob/" + project.sourceCommit + "/"));
+    assert(capture.caption.includes("synthetic"));
+  }
 });

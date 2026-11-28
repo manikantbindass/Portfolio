@@ -565,5 +565,39 @@
     "technologyRoles": 8,
     "engineeringDecisions": 3,
     "contentStage": "source"
+  },
+  {
+    "project": "FinShield AI",
+    "repo": "FinShield-AI",
+    "commit": "c895df35f47b85f63ab5a1c5bc0d762e48b5a44c",
+    "sourceFiles": [
+      "README.md",
+      "pyproject.toml",
+      "apps/web/package.json",
+      "docs/architecture.md",
+      "docs/model-governance.md",
+      "docs/deployment.md",
+      "docs/permissions.md",
+      "services/fraud_engine/scoring.py",
+      "services/graph_engine/graph.py",
+      "services/compliance_engine/retrieval.py",
+      "services/ai_engine/investigation.py",
+      "ml/pipelines/train.py",
+      "apps/api/cases.py",
+      "apps/api/governance.py",
+      "apps/web/e2e/screenshots.spec.ts"
+    ],
+    "screenshots": 2,
+    "sourceIllustrations": 1,
+    "demo": null,
+    "release": null,
+    "limitations": "Independent research and engineering reference using synthetic/demo data and approved public documents. It is not affiliated with RBI, government or a financial institution. Synthetic model results do not establish performance on real banking activity or operational compliance. The source repository provides local setup and seeded application captures. A public deployment and published GitHub release were unavailable at review. The reviewed CI and security workflows passed on GitHub. Their results apply to the checked revision and test environments. A production deployment requires validation against its own identity, data and infrastructure. MFA is an enforcement boundary requiring an external verified second-factor/identity adapter. Production cloud operation, identity integration, load, backup restoration and security acceptance need operator validation. Default tenancy is application-level; no database RLS guarantee is claimed. Graph patterns are bounded analytical leads, regulatory responses are source excerpts rather than legal advice, and case approval authorizes no account restriction or payment action. Optional joblib models require trusted operator-controlled storage; classifier probabilities are not independently calibrated.",
+    "reviewedAt": "2026-11-28",
+    "detailedFeatures": 6,
+    "technologyRoles": 9,
+    "engineeringDecisions": 3,
+    "contentStage": "source",
+    "sourceQualityRun": "https://github.com/manikantbindass/FinShield-AI/actions/runs/46132183499",
+    "securityRun": "https://github.com/manikantbindass/FinShield-AI/actions/runs/46132183558"
   }
 ]

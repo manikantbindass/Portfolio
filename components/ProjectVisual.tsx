@@ -13,6 +13,8 @@ import kubeStyles from "./KubeSentinelGlassHero.module.css";
 import neuroStyles from "./NeuroVisionGlassHero.module.css";
 import { RemoteShieldAnimation } from "./RemoteShieldGlassHero";
 import remoteStyles from "./RemoteShieldGlassHero.module.css";
+import { FinShieldAnimation } from "./FinShieldGlassHero";
+import finStyles from "./FinShieldGlassHero.module.css";
 export default function ProjectVisual({
   project,
   priority = false,
@@ -28,6 +30,15 @@ export default function ProjectVisual({
   const image = project.screenshots[0];
   const showCat = priority && project.slug === "dsa";
   const showChase = showStudyBreak && !priority && project.slug === "dsa";
+  if (project.slug === "finshield" && !priority && image) return (
+    <div className={finStyles.preview}>
+      <div className={`project-image ${finStyles.capture}`}>
+        <Image src={image.src} alt={image.caption} fill sizes="(max-width:640px) 100vw, (max-width:1000px) 50vw, 420px" />
+      </div>
+      <FinShieldAnimation preview />
+      <span className={finStyles.captureLabel}>SYNTHETIC WORKSPACE</span>
+    </div>
+  );
   if (project.slug === "remoteshield" && !priority && image) return (
     <div className={remoteStyles.preview}>
       <div className={`project-image ${remoteStyles.capture}`}>

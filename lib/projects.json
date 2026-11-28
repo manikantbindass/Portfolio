@@ -1,5 +1,323 @@
 [
   {
+    "id": "finshield",
+    "slug": "finshield",
+    "title": "FinShield AI",
+    "subtitle": "Financial risk intelligence · signals, evidence, human review",
+    "description": "A synthetic-data risk workspace connecting explainable fraud scoring, transfer-network analytics, cyber signals, cited regulatory retrieval, compliance evidence, and human-reviewed investigations.",
+    "categories": [
+      "AI / Machine Learning",
+      "Full Stack",
+      "Backend / Cloud / DevOps"
+    ],
+    "tags": [
+      "Next.js",
+      "FastAPI",
+      "Python",
+      "PostgreSQL",
+      "pgvector",
+      "Neo4j",
+      "Redis",
+      "React Flow"
+    ],
+    "github": "https://github.com/manikantbindass/FinShield-AI",
+    "live": null,
+    "featured": true,
+    "status": "Source reference implementation · synthetic workspace / release unpublished",
+    "updatedAt": "2026-11-28T09:48:21Z",
+    "users": "Developers, researchers and analysts exploring synthetic financial-risk workflows, evidence-backed case review and engineering controls.",
+    "problem": "Fraud signals, transfer relationships, regulatory passages and compliance evidence are difficult to inspect when they live in disconnected tools with unclear decision ownership.",
+    "solution": "Connect role-scoped risk views and source evidence in one local workspace, preserve the method behind scores and require separate human review for investigation reports and model promotion.",
+    "technicalDetails": [
+      "Next.js proxies same-origin browser requests to versioned FastAPI endpoints. Opaque sessions, exact-origin mutation checks, session-bound CSRF tokens and role permissions scope access to an organization. PostgreSQL is the source of record; tenant predicates and composite foreign keys enforce application ownership boundaries.",
+      "Default transaction scoring uses weighted indicators with contributing factors and no probability confidence. An optional local model must match a registered SHA-256 and a human-approved organization version before loading; synthetic training compares logistic regression, random forest, XGBoost and Isolation Forest.",
+      "Neo4j projects bounded tenant-owned relational transfers, while NetworkX computes components, centrality, communities and short-loop/shared-infrastructure signals. The explorer displays up to 32 accounts from a sample of at most 3,000 transfers.",
+      "Regulatory text/PDF passages carry content hashes and provenance. Deterministic hashed vectors, cosine retrieval and lexical overlap select cited excerpts; an optional LLM only reranks passage indices. Missing evidence produces abstention. Investigations assemble evidence and recommendations without executing financial actions."
+    ],
+    "features": [
+      "Explainable rule and approved-model scoring",
+      "Bounded transfer-network analytics",
+      "Evidence-backed investigation and separate review",
+      "Cited regulatory excerpts and abstention",
+      "Control evidence, assessment and remediation",
+      "Role-scoped identity, audit and model governance"
+    ],
+    "architecture": [
+      "Next.js workspace / same-origin proxy",
+      "FastAPI identity and domain operations",
+      "PostgreSQL + pgvector / Redis limits",
+      "Neo4j projection + NetworkX analytics",
+      "Scoring / retrieval → evidence → human review"
+    ],
+    "architectureReference": "flowchart LR\n  Web[Next.js role-scoped workspace] --> API[FastAPI versioned API]\n  API --> DB[(PostgreSQL / pgvector)]\n  API --> Redis[(Distributed request limits)]\n  API --> Graph[Neo4j projection / NetworkX]\n  API --> Risk[Fraud and cyber indicators]\n  API --> Retrieval[Cited regulatory excerpts]\n  Risk --> Cases[Investigation / compliance evidence]\n  Graph --> Cases\n  Retrieval --> Cases\n  Cases --> Review[Separate human review / audit]",
+    "challenges": [
+      "Independent research and engineering reference using synthetic/demo data and approved public documents. It is not affiliated with RBI, government or a financial institution. Synthetic model results do not establish performance on real banking activity or operational compliance.",
+      "The source repository provides local setup and seeded application captures. A public deployment and published GitHub release were unavailable at review.",
+      "The reviewed CI and security workflows passed on GitHub. Their results apply to the checked revision and test environments. A production deployment requires validation against its own identity, data and infrastructure.",
+      "MFA is an enforcement boundary requiring an external verified second-factor/identity adapter. Production cloud operation, identity integration, load, backup restoration and security acceptance need operator validation. Default tenancy is application-level; no database RLS guarantee is claimed.",
+      "Graph patterns are bounded analytical leads, regulatory responses are source excerpts rather than legal advice, and case approval authorizes no account restriction or payment action. Optional joblib models require trusted operator-controlled storage; classifier probabilities are not independently calibrated."
+    ],
+    "screenshots": [
+      {
+        "src": "/projects/finshield/dashboard.png",
+        "caption": "FinShield AI Risk Overview with synthetic risk scores, a daily trend, top networks, and recent incidents.",
+        "source": "https://github.com/manikantbindass/FinShield-AI/blob/c895df35f47b85f63ab5a1c5bc0d762e48b5a44c/docs/assets/dashboard.png"
+      },
+      {
+        "src": "/projects/finshield/risk-network.png",
+        "caption": "FinShield AI Risk Networks explorer showing synthetic accounts and directed transfer relationships in the Neo4j projection.",
+        "source": "https://github.com/manikantbindass/FinShield-AI/blob/c895df35f47b85f63ab5a1c5bc0d762e48b5a44c/docs/assets/risk-network.png"
+      }
+    ],
+    "resources": [
+      {
+        "label": "Run the synthetic workspace",
+        "url": "https://github.com/manikantbindass/FinShield-AI/blob/c895df35f47b85f63ab5a1c5bc0d762e48b5a44c/README.md",
+        "description": "Local Compose setup and the implemented fraud, graph, regulatory, compliance and investigation workflows."
+      },
+      {
+        "label": "Architecture and data boundaries",
+        "url": "https://github.com/manikantbindass/FinShield-AI/blob/c895df35f47b85f63ab5a1c5bc0d762e48b5a44c/docs/architecture.md",
+        "description": "Service roles, bounded graph analytics, tenant ownership and evidence flow."
+      },
+      {
+        "label": "Model governance",
+        "url": "https://github.com/manikantbindass/FinShield-AI/blob/c895df35f47b85f63ab5a1c5bc0d762e48b5a44c/docs/model-governance.md",
+        "description": "Synthetic benchmark, human approval, artifact hashing, trusted local loading and model limitations."
+      },
+      {
+        "label": "Roles and review permissions",
+        "url": "https://github.com/manikantbindass/FinShield-AI/blob/c895df35f47b85f63ab5a1c5bc0d762e48b5a44c/docs/permissions.md",
+        "description": "Role grants, separate investigation reviewer and the external MFA extension boundary."
+      },
+      {
+        "label": "Deployment reference",
+        "url": "https://github.com/manikantbindass/FinShield-AI/blob/c895df35f47b85f63ab5a1c5bc0d762e48b5a44c/docs/deployment.md",
+        "description": "Local containers, optional observability and operator-managed Kubernetes/AWS reference configuration."
+      },
+      {
+        "label": "Source CI results",
+        "url": "https://github.com/manikantbindass/FinShield-AI/actions/runs/46132183499",
+        "description": "Frontend build, API and machine learning tests, Compose/browser integration, and Kubernetes/Terraform validation passed for the reviewed revision."
+      },
+      {
+        "label": "Security workflow results",
+        "url": "https://github.com/manikantbindass/FinShield-AI/actions/runs/46132183558",
+        "description": "Both source security jobs passed, covering container and dependency scanning, static checks and passive HTTP checks."
+      }
+    ],
+    "evidence": [
+      {
+        "path": "README.md",
+        "url": "https://github.com/manikantbindass/FinShield-AI/blob/c895df35f47b85f63ab5a1c5bc0d762e48b5a44c/README.md"
+      },
+      {
+        "path": "pyproject.toml",
+        "url": "https://github.com/manikantbindass/FinShield-AI/blob/c895df35f47b85f63ab5a1c5bc0d762e48b5a44c/pyproject.toml"
+      },
+      {
+        "path": "apps/web/package.json",
+        "url": "https://github.com/manikantbindass/FinShield-AI/blob/c895df35f47b85f63ab5a1c5bc0d762e48b5a44c/apps/web/package.json"
+      },
+      {
+        "path": "docs/architecture.md",
+        "url": "https://github.com/manikantbindass/FinShield-AI/blob/c895df35f47b85f63ab5a1c5bc0d762e48b5a44c/docs/architecture.md"
+      },
+      {
+        "path": "docs/model-governance.md",
+        "url": "https://github.com/manikantbindass/FinShield-AI/blob/c895df35f47b85f63ab5a1c5bc0d762e48b5a44c/docs/model-governance.md"
+      },
+      {
+        "path": "docs/deployment.md",
+        "url": "https://github.com/manikantbindass/FinShield-AI/blob/c895df35f47b85f63ab5a1c5bc0d762e48b5a44c/docs/deployment.md"
+      },
+      {
+        "path": "docs/permissions.md",
+        "url": "https://github.com/manikantbindass/FinShield-AI/blob/c895df35f47b85f63ab5a1c5bc0d762e48b5a44c/docs/permissions.md"
+      },
+      {
+        "path": "services/fraud_engine/scoring.py",
+        "url": "https://github.com/manikantbindass/FinShield-AI/blob/c895df35f47b85f63ab5a1c5bc0d762e48b5a44c/services/fraud_engine/scoring.py"
+      },
+      {
+        "path": "services/graph_engine/graph.py",
+        "url": "https://github.com/manikantbindass/FinShield-AI/blob/c895df35f47b85f63ab5a1c5bc0d762e48b5a44c/services/graph_engine/graph.py"
+      },
+      {
+        "path": "services/compliance_engine/retrieval.py",
+        "url": "https://github.com/manikantbindass/FinShield-AI/blob/c895df35f47b85f63ab5a1c5bc0d762e48b5a44c/services/compliance_engine/retrieval.py"
+      },
+      {
+        "path": "services/ai_engine/investigation.py",
+        "url": "https://github.com/manikantbindass/FinShield-AI/blob/c895df35f47b85f63ab5a1c5bc0d762e48b5a44c/services/ai_engine/investigation.py"
+      },
+      {
+        "path": "ml/pipelines/train.py",
+        "url": "https://github.com/manikantbindass/FinShield-AI/blob/c895df35f47b85f63ab5a1c5bc0d762e48b5a44c/ml/pipelines/train.py"
+      },
+      {
+        "path": "apps/api/cases.py",
+        "url": "https://github.com/manikantbindass/FinShield-AI/blob/c895df35f47b85f63ab5a1c5bc0d762e48b5a44c/apps/api/cases.py"
+      },
+      {
+        "path": "apps/api/governance.py",
+        "url": "https://github.com/manikantbindass/FinShield-AI/blob/c895df35f47b85f63ab5a1c5bc0d762e48b5a44c/apps/api/governance.py"
+      },
+      {
+        "path": "apps/web/e2e/screenshots.spec.ts",
+        "url": "https://github.com/manikantbindass/FinShield-AI/blob/c895df35f47b85f63ab5a1c5bc0d762e48b5a44c/apps/web/e2e/screenshots.spec.ts"
+      }
+    ],
+    "sourceCommit": "c895df35f47b85f63ab5a1c5bc0d762e48b5a44c",
+    "verifiedAt": "2026-11-28",
+    "contentStage": "source",
+    "caseStudy": {
+      "architectureSummary": "FinShield AI is a local reference workspace with a Next.js same-origin proxy and FastAPI domain services. PostgreSQL stores tenant-owned identities, transfers, scores, cases and compliance evidence, with pgvector passages for retrieval. Redis tracks shared request limits. Neo4j supplies a bounded account projection and NetworkX analyzes it. Risk methods, supporting evidence and human review remain explicit; optional models and provider reranking are separate configured paths.",
+      "features": [
+        {
+          "title": "Explain the method behind a risk score",
+          "description": "Default fraud scoring turns twelve bounded signals into weighted contributions and returns the leading factors, method and risk level. Its confidence is empty because rules are not probabilities. An approved local classifier uses model probability and feature-replacement sensitivity instead.",
+          "source": "services/fraud_engine/scoring.py"
+        },
+        {
+          "title": "Follow bounded account-transfer relationships",
+          "description": "A tenant-scoped projection connects accounts, transfers, beneficiaries, customers, devices and IP entities. NetworkX identifies components, degree centrality, communities, short circular transfers, fan-in/out and shared infrastructure. The UI displays a bounded sample of up to 32 accounts; signals require analyst validation.",
+          "source": "services/graph_engine/graph.py"
+        },
+        {
+          "title": "Draft evidence-rich investigations with separate review",
+          "description": "The report assembles incident factors, up to twenty related transfers, entities, a chronological timeline and graph context. An authorized reviewer must differ from the author. Approval or rejection changes the case state and records an audit event; it triggers no external financial action.",
+          "source": "apps/api/cases.py"
+        },
+        {
+          "title": "Retrieve cited regulatory passages or abstain",
+          "description": "Text and text-PDF ingestion preserve source metadata, content hashes and optional page references. Deterministic hashed vectors and lexical overlap filter tenant-owned passages. Optional provider reranking can select passage indices, but the final answer remains indexed excerpts and abstains when evidence is insufficient.",
+          "source": "services/compliance_engine/retrieval.py"
+        },
+        {
+          "title": "Trace requirements through controls and evidence",
+          "description": "The workspace links approved requirements, technical control mappings, verified evidence, assessments, risk and remediation. Each organization retains its own workflow records and role grants; this is a synthetic control-evidence demonstration rather than a certification of compliance.",
+          "source": "README.md"
+        },
+        {
+          "title": "Govern model promotion and role-scoped operations",
+          "description": "Authorized users register and review model candidates, record limitations and mitigations, and retire approved versions. Runtime serving requires a matching artifact hash and approved version. Session-based identity, reviewer permissions and audit records connect governance decisions to the actor.",
+          "source": "apps/api/governance.py"
+        }
+      ],
+      "technologies": [
+        {
+          "name": "Next.js",
+          "version": "^16.2.0",
+          "stage": "source",
+          "source": "apps/web/package.json",
+          "description": "Role-scoped workspace and a same-origin proxy forwarding only versioned API paths."
+        },
+        {
+          "name": "React",
+          "version": "^19.2.0",
+          "stage": "source",
+          "source": "apps/web/package.json",
+          "description": "Interactive analytics, investigation and compliance views with stateful review controls."
+        },
+        {
+          "name": "FastAPI",
+          "version": ">=0.121,<1",
+          "stage": "source",
+          "source": "pyproject.toml",
+          "description": "Identity, permission-scoped domain operations, scoring, evidence and governance endpoints."
+        },
+        {
+          "name": "PostgreSQL",
+          "stage": "source",
+          "source": "docs/architecture.md",
+          "description": "Transactional tenant-owned data, composite ownership constraints and pgvector passage retrieval."
+        },
+        {
+          "name": "Neo4j",
+          "version": "Python driver >=5.28,<7",
+          "stage": "source",
+          "source": "pyproject.toml",
+          "description": "Organization-scoped graph projection of accounts and their transfer relationships."
+        },
+        {
+          "name": "NetworkX",
+          "version": ">=3.5,<4",
+          "stage": "source",
+          "source": "pyproject.toml",
+          "description": "Bounded graph components, centrality, communities and interpretable transfer motifs."
+        },
+        {
+          "name": "Redis",
+          "version": "Python client >=6,<8",
+          "stage": "source",
+          "source": "pyproject.toml",
+          "description": "Shared request counters across configured API instances rather than process-only limits."
+        },
+        {
+          "name": "React Flow",
+          "version": "^12.9.0",
+          "stage": "source",
+          "source": "apps/web/package.json",
+          "description": "Interactive directed account network explorer with selected signal context."
+        },
+        {
+          "name": "scikit-learn / XGBoost",
+          "version": ">=1.7,<2 / >=3,<4 optional",
+          "stage": "source",
+          "source": "pyproject.toml",
+          "description": "Optional synthetic model comparison, with SHAP evaluation for XGBoost and human-reviewed artifacts."
+        }
+      ],
+      "decisions": [
+        {
+          "title": "Keep evidence excerpts attached to retrieval",
+          "description": "Use deterministic local vectors and lexical filtering to retrieve tenant-owned source passages. Optional LLM integration can rerank indices; the service constructs the final answer directly from indexed content.",
+          "source": "services/compliance_engine/retrieval.py",
+          "tradeoff": "Hashed embeddings are a lightweight reference method, not a demonstrated semantic retrieval benchmark. Passage relevance still needs review, and insufficient overlap returns abstention instead of an unsupported answer."
+        },
+        {
+          "title": "Separate analytical signals from consequential action",
+          "description": "Assemble risk factors and transfer context into a draft, then require a different authorized user to approve or reject it. Keep the system limited to case records and recommended analyst investigation.",
+          "source": "apps/api/cases.py",
+          "tradeoff": "Review changes workflow state and audit history only. Connecting operational restrictions or payment systems would require an independently designed and validated authorization boundary."
+        },
+        {
+          "title": "Require approval and artifact identity before model loading",
+          "description": "Compare candidates on independent synthetic seeds, register an artifact hash, record human review and verify its organization-approved identity before runtime use. Keep rule scores distinct from probability-based model scores.",
+          "source": "docs/model-governance.md",
+          "tradeoff": "A matching hash establishes artifact identity rather than real-world quality. Joblib loading still trusts operator-controlled files, and synthetic accuracy or model probabilities do not establish calibrated performance on banking data."
+        }
+      ],
+      "outcomes": [
+        {
+          "title": "Integrated synthetic reference workflows",
+          "description": "The reviewed source contains the browser workspace, API, domain services, synthetic data setup, migrations and deployment references. Fraud, network, investigation, regulatory, compliance and governance paths are documented together with their operating assumptions.",
+          "source": "README.md"
+        },
+        {
+          "title": "Verified synthetic workspace and application captures",
+          "description": "The reviewed main revision passed CI and security workflows. The repository includes real dashboard and network explorer captures from the seeded workspace. The engineering reference is available as source for local use.",
+          "source": "README.md"
+        }
+      ],
+      "workflow": [
+        "Configure the local synthetic workspace and chosen demo credentials.",
+        "Inspect transaction factors, transfer-network leads and defensive cyber observations.",
+        "Retrieve cited regulatory passages and trace approved requirements to evidence and assessments.",
+        "Draft an incident investigation, then have a different authorized reviewer approve or reject it.",
+        "Review model identity, limitations and CI evidence before promoting configured experiments."
+      ],
+      "commands": [
+        "python -m scripts.configure_demo",
+        "docker compose up --build -d --wait",
+        "python -m ml.pipelines.train",
+        "docker compose down"
+      ],
+      "setup": "Use Python 3.12+, Docker with Linux containers and Compose v2. Configure the synthetic demo with the setup module, start the Compose stack and use exactly localhost:3000 for browser sign-in with the password you chose. The initialization job applies migrations and seeds the workspace. Optional ML, provider reranking and observability need their documented dependencies/settings. Production identity, cloud services, TLS, recovery and operational acceptance are separate operator tasks."
+    }
+  },
+  {
     "id": "neurovision",
     "slug": "neurovision",
     "title": "NeuroVision AI",
@@ -1410,7 +1728,7 @@
       "version": "0.2.0-alpha.1",
       "url": "https://github.com/manikantbindass/mathlens/releases/tag/v0.2.0-alpha.1"
     },
-    "featured": true,
+    "featured": false,
     "status": "Live web alpha · v0.2.0-alpha.1 prerelease",
     "updatedAt": "2026-10-27T20:14:55Z",
     "users": "Students, educators, and developers exploring how mathematical methods produce results, model metrics, and visual explanations.",

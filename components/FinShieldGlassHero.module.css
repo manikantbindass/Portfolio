@@ -1,0 +1,28 @@
+.scene { opacity: .85; }
+.orbit { transform-origin: 310px 310px; animation: orbit 95s linear infinite; }
+.network { animation: float 16s ease-in-out infinite; }
+.evidence { animation: float 13s ease-in-out -5s infinite; }
+.signal { stroke-dasharray: 8 92; animation: flow 11s linear infinite; }
+.secondary { stroke-dasharray: 5 95; animation: flow 14s linear -5s infinite; }
+.node { animation: pulse 7s ease-in-out infinite; }
+.ripple { animation: ripple 9s ease-out infinite; }
+.card { position: relative; }
+.card[data-paused="true"] * { animation-play-state: paused; }
+.preview { overflow: hidden; background: var(--bg2); }
+.capture:global(.project-image) { aspect-ratio: 1440 / 1060; }
+.capture:global(.project-image) img { object-fit: contain; }
+:global(.project-card):hover .capture:global(.project-image) img { transform: none; }
+.previewScene { pointer-events: none; padding: 6px 10px; border-top: 1px solid var(--border); background: linear-gradient(120deg, color-mix(in srgb, var(--accent) 9%, transparent), color-mix(in srgb, var(--teal) 4%, transparent)); }
+.previewScene svg { display: block; width: 100%; }
+.captureLabel { display: block; padding: 4px 16px 12px; font: 7px monospace; letter-spacing: .1em; color: var(--muted); }
+.cardControl { position: absolute; z-index: 2; top: 23px; right: 61px; display: grid; place-items: center; width: 30px; height: 30px; border: 1px solid var(--border); border-radius: 10px; background: var(--bg2); color: var(--muted); cursor: pointer; }
+.cardControl:hover { color: var(--fg); border-color: var(--accent); }
+@keyframes orbit { to { transform: rotate(360deg); } }
+@keyframes float { 50% { transform: translateY(-9px); } }
+@keyframes flow { to { stroke-dashoffset: -100; } }
+@keyframes pulse { 50% { opacity: .4; } }
+@keyframes ripple { 0% { transform: scale(.75); opacity: 0; } 25% { opacity: .65; } 100% { transform: scale(1.7); opacity: 0; } }
+@media (max-width: 900px) { .scene { opacity: .35; } }
+@media (max-width: 600px) { .scene { opacity: .24; } }
+@media (prefers-reduced-motion: reduce) { .scene *, .previewScene * { animation: none !important; } .cardControl { display: none; } }
+@media (prefers-reduced-transparency: reduce) { .previewScene { background: var(--bg2); } }
