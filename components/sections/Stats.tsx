@@ -1,7 +1,7 @@
 "use client";
 import { motion } from "framer-motion";
 import { usePortfolioStats } from "@/components/StatsProvider";
-import { useWarmPalette } from "@/lib/appearance";
+import { usePortfolioPalette } from "@/lib/appearance";
 import DifficultyChart from "@/components/sections/DifficultyChart";
 import AnimatedCounter from "@/components/ui/AnimatedCounter";
 function Source({
@@ -27,7 +27,11 @@ function Source({
 }
 export default function Stats() {
   const { lc, gh } = usePortfolioStats();
-  const contributionColor = useWarmPalette() ? "795541" : "818cf8";
+  const contributionColor = {
+    classic: "818cf8",
+    warm: "795541",
+    premium: "58684d",
+  }[usePortfolioPalette()];
   return (
     <section id="stats" className="section-pad">
       <div className="content-width">

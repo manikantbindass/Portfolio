@@ -19,10 +19,17 @@ export function useDarkMode() {
   );
 }
 
-export function useWarmPalette() {
+export type PortfolioPalette = "classic" | "warm" | "premium";
+
+function readPalette(): PortfolioPalette {
+  const palette = document.documentElement.dataset.palette;
+  return palette === "classic" || palette === "premium" ? palette : "warm";
+}
+
+export function usePortfolioPalette() {
   return useSyncExternalStore(
     subscribe,
-    () => document.documentElement.dataset.palette === "warm",
-    () => true,
+    readPalette,
+    (): PortfolioPalette => "warm",
   );
 }

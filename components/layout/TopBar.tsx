@@ -1,7 +1,8 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { Moon, Sun, Palette, Menu, X, ArrowUpRight } from "lucide-react";
+import { Moon, Sun, Palette, Gem, Menu, X, ArrowUpRight } from "lucide-react";
+import type { PortfolioPalette } from "@/lib/appearance";
 const links = [
   ["hero", "Home"],
   ["about", "About"],
@@ -15,18 +16,20 @@ const links = [
 ];
 export default function TopBar({
   dark,
-  warm,
+  palette,
   toggleMode,
   togglePalette,
+  togglePremium,
 }: {
   dark: boolean;
-  warm: boolean;
+  palette: PortfolioPalette;
   toggleMode: () => void;
   togglePalette: () => void;
+  togglePremium: () => void;
 }) {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState("hero");
-  const paletteLabel = warm ? "Switch to classic palette" : "Switch to warm palette";
+  const paletteLabel = palette === "warm" ? "Switch to classic palette" : "Switch to warm palette";
   useEffect(() => {
     const obs = new IntersectionObserver(
       (entries) => {
@@ -87,6 +90,16 @@ export default function TopBar({
           title={paletteLabel}
         >
           <Palette size={18} aria-hidden="true" />
+        </button>
+        <button
+          type="button"
+          className="icon-button palette-toggle premium-palette-toggle"
+          onClick={togglePremium}
+          aria-label="Olive & Champagne palette"
+          aria-pressed={palette === "premium"}
+          title="Olive & Champagne palette"
+        >
+          <Gem size={18} aria-hidden="true" />
         </button>
         <Link className="button header-contact" href="/#contact">
           Let’s talk <ArrowUpRight size={14} />

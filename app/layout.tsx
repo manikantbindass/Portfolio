@@ -71,7 +71,8 @@ export default function RootLayout({
             try {
               var mode = localStorage.getItem('theme');
               root.classList.toggle('dark', mode === 'dark' || (mode !== 'light' && prefersDark));
-              root.dataset.palette = localStorage.getItem('portfolio-palette') === 'classic' ? 'classic' : 'warm';
+              var palette = localStorage.getItem('portfolio-palette');
+              root.dataset.palette = palette === 'classic' || palette === 'premium' ? palette : 'warm';
             } catch {
               root.classList.toggle('dark', prefersDark);
             }

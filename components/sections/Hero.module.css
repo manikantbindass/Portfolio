@@ -13,6 +13,12 @@
     radial-gradient(ellipse at 8% 14%, color-mix(in srgb, var(--accent-deep) 9%, transparent), transparent 45%),
     linear-gradient(150deg, var(--bg), var(--bg2));
 }
+:global([data-palette="premium"]) .hero:global(#hero) {
+  background:
+    radial-gradient(ellipse at 76% 36%, color-mix(in srgb, var(--accent-light) 19%, transparent), transparent 55%),
+    radial-gradient(ellipse at 16% 10%, var(--premium-wash), transparent 57%),
+    linear-gradient(146deg, var(--bg), var(--bg2));
+}
 .portrait {
   position: absolute;
   z-index: 0;
@@ -28,6 +34,9 @@
   object-position: center top;
   mask-image: linear-gradient(180deg, #000 70%, transparent 100%);
   -webkit-mask-image: linear-gradient(180deg, #000 70%, transparent 100%);
+}
+:global([data-palette="premium"]) .portraitImage {
+  filter: saturate(0.74) sepia(0.11);
 }
 .scrim {
   position: absolute;

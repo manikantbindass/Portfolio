@@ -1,10 +1,12 @@
 "use client";
-import { useDarkMode, useWarmPalette } from "@/lib/appearance";
+import { useRef } from "react";
+import { useDarkMode, usePortfolioPalette, type PortfolioPalette } from "@/lib/appearance";
 import TopBar from "./TopBar";
 
 export default function ThemeHeader() {
   const dark = useDarkMode();
-  const warm = useWarmPalette();
+  const palette = usePortfolioPalette();
+  const lastBasePalette = useRef<Exclude<PortfolioPalette, "premium">>("warm");
 
   function toggleMode() {
     const next = !dark;
@@ -14,13 +16,38 @@ export default function ThemeHeader() {
     } catch {}
   }
 
-  function togglePalette() {
-    const palette = warm ? "classic" : "warm";
-    document.documentElement.dataset.palette = palette;
+  function setPalette(next: PortfolioPalette) {
+    document.documentElement.dataset.palette = next;
     try {
-      localStorage.setItem("portfolio-palette", palette);
+      localStorage.setItem("portfolio-palette", next);
     } catch {}
   }
 
-  return <TopBar dark={dark} warm={warm} toggleMode={toggleMode} togglePalette={togglePalette} />;
+  function togglePremium() {
+    if (palette === "premium") {
+      let previousPalette = lastBasePalette.current;
+      try {
+        const savedBase = localStorage.getItem("portfolio-base-palette");
+        if (savedBase === "classic" || savedBase === "warm") previousPalette = savedBase;
+      } catch {}
+      setPalette(previousPalette);
+      return;
+    }
+
+    lastBasePalette.current = palette;
+    try {
+      localStorage.setItem("portfolio-base-palette", palette);
+    } catch {}
+    setPalette("premium");
+  }
+
+  return (
+    <TopBar
+      dark={dark}
+      palette={palette}
+      toggleMode={toggleMode}
+      togglePalette={() => setPalette(palette === "warm" ? "classic" : "warm")}
+      togglePremium={togglePremium}
+    />
+  );
 }

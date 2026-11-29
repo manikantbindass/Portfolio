@@ -40,6 +40,7 @@
 .titleIcon { color: var(--citrus); flex-shrink: 0; }
 .aquarium { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; border-radius: inherit; background: url("/contact/aquarium-poster.webp") center / cover no-repeat; }
 :global([data-palette="warm"]) .aquarium { filter: saturate(0.48) sepia(0.4); }
+:global([data-palette="premium"]) .aquarium { filter: saturate(0.38) sepia(0.26); }
 .aquarium::after { content: ""; position: absolute; inset: 0; background: linear-gradient(130deg, var(--aquarium-wash), transparent 65%), linear-gradient(0deg, var(--aquarium-wash), transparent 70%); }
 .video {
   position: absolute;

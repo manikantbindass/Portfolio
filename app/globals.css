@@ -560,6 +560,82 @@
   --action-ink: var(--ink);
   color-scheme: dark;
 }
+
+/* Olive & Champagne */
+:root[data-palette="premium"] {
+  --paper: #f6f1e5;
+  --ink: #171a16;
+  --ink-soft: #293126;
+  --accent-light: #e3c996;
+  --accent-deep: #58684d;
+  --neutral: #b6a28e;
+  --sage-mist: #c5cebb;
+  --bg: var(--paper);
+  --bg2: #e7e7d9;
+  --fg: var(--ink);
+  --muted: #5e5547;
+  --accent: #4a593f;
+  --accent2: #715527;
+  --teal: #405f49;
+  --gold: #785820;
+  --rose: #805446;
+  --surface: color-mix(in srgb, var(--paper) 88%, transparent);
+  --border: color-mix(in srgb, var(--accent-deep) 30%, transparent);
+  --shadow: 0 16px 56px color-mix(in srgb, var(--ink-soft) 11%, transparent);
+  --glass-highlight: color-mix(in srgb, white 80%, transparent);
+  --action-start: #ead3a4;
+  --action-end: #ceb47e;
+  --action-ink: var(--ink);
+  --display-serif: "Baskervville", Georgia, serif;
+  --premium-wash: color-mix(in srgb, var(--sage-mist) 38%, var(--bg));
+  --premium-edge: color-mix(in srgb, var(--accent-deep) 38%, var(--border));
+}
+
+:root[data-palette="premium"].dark {
+  --bg: var(--ink);
+  --bg2: var(--ink-soft);
+  --fg: var(--paper);
+  --muted: #cbbba7;
+  --accent: var(--accent-light);
+  --accent2: #b8c5a5;
+  --teal: var(--sage-mist);
+  --gold: #e1bb77;
+  --rose: #d2a08c;
+  --surface: color-mix(in srgb, var(--bg2) 84%, transparent);
+  --border: color-mix(in srgb, var(--neutral) 29%, transparent);
+  --shadow: 0 20px 64px rgba(0, 0, 0, 0.32);
+  --glass-highlight: color-mix(in srgb, var(--accent-light) 16%, transparent);
+  --action-start: #f0ddba;
+  --action-end: #d5b77d;
+  --premium-wash: color-mix(in srgb, var(--accent-deep) 28%, var(--bg));
+  --premium-edge: color-mix(in srgb, var(--accent-light) 34%, var(--border));
+}
+
+[data-palette="premium"] body {
+  background-image:
+    radial-gradient(ellipse at 13% 13%, var(--premium-wash), transparent 56%),
+    linear-gradient(157deg, var(--bg) 20%, color-mix(in srgb, var(--bg2) 70%, var(--bg)) 100%);
+}
+
+[data-palette="premium"] :is(.topbar, .project-card, .case-panel) {
+  border-color: var(--premium-edge);
+  box-shadow: inset 0 1px 0 var(--glass-highlight), var(--shadow);
+}
+
+[data-palette="premium"] .topbar {
+  background: color-mix(in srgb, var(--premium-wash) 87%, transparent);
+}
+
+[data-palette="premium"] .project-card {
+  background: linear-gradient(142deg, var(--surface), color-mix(in srgb, var(--bg2) 74%, var(--bg)));
+}
+
+[data-palette="premium"] :is(.work-number, .work-preview-action) {
+  background: color-mix(in srgb, var(--ink-soft) 86%, transparent);
+  border-color: color-mix(in srgb, var(--accent-light) 45%, transparent);
+  color: var(--paper);
+}
+
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 110px;
@@ -608,7 +684,8 @@ section {
   line-height: 1.13;
   font-weight: 700;
 }
-[data-palette="warm"] .section-heading {
+[data-palette="warm"] .section-heading,
+[data-palette="premium"] .section-heading {
   font-family: var(--display-serif);
   letter-spacing: -0.04em;
   font-weight: 400;
@@ -702,6 +779,17 @@ section {
   color: var(--accent);
   border-color: var(--accent);
 }
+.premium-palette-toggle {
+  flex: none;
+  color: var(--fg);
+  background: linear-gradient(145deg, color-mix(in srgb, var(--gold) 15%, transparent), transparent 78%);
+}
+.premium-palette-toggle[aria-pressed="true"] {
+  color: var(--action-ink);
+  background: var(--action-fill);
+  border-color: var(--accent2);
+  box-shadow: inset 0 1px 0 var(--glass-highlight);
+}
 .menu-toggle {
   display: none;
 }
@@ -745,7 +833,8 @@ section {
   letter-spacing: -0.065em;
   max-width: 640px;
 }
-[data-palette="warm"] #hero h1 {
+[data-palette="warm"] #hero h1,
+[data-palette="premium"] #hero h1 {
   font-family: var(--display-serif);
   font-weight: 400;
   letter-spacing: -0.055em;
@@ -1071,6 +1160,8 @@ html:not(.dark) img[src*="simpleicons.org"][src$="ffffff"] {
   }
 }
 @media (max-width: 600px) {
+  .topbar { padding-inline: 14px; gap: 12px; }
+  .header-actions { gap: 6px; }
   .content-width {
     padding-inline: 22px;
   }
@@ -1353,7 +1444,8 @@ html:not(.dark) img[src*="simpleicons.org"][src$="ffffff"] {
   font-weight: 650;
   line-height: 1.1;
 }
-[data-palette="warm"] .case-title {
+[data-palette="warm"] .case-title,
+[data-palette="premium"] .case-title {
   font-family: var(--display-serif);
   letter-spacing: -0.045em;
   font-weight: 400;
