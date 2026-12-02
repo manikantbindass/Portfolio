@@ -1,12 +1,27 @@
 .spotlight {
+  position: relative;
+  isolation: isolate;
   margin-bottom: 24px;
-  padding: clamp(14px, 2.5vw, 28px);
+  padding: clamp(14px, 2.5vw, 30px);
   border: 1px solid color-mix(in srgb, var(--accent) 25%, var(--border));
-  border-radius: 24px;
+  border-radius: 28px;
   background:
-    radial-gradient(ellipse at 100% 100%, color-mix(in srgb, var(--teal) 10%, transparent), transparent 55%),
-    linear-gradient(140deg, color-mix(in srgb, var(--accent) 10%, var(--bg2)), var(--bg2) 65%);
+    radial-gradient(ellipse at 8% -20%, color-mix(in srgb, var(--accent) 19%, transparent), transparent 58%),
+    radial-gradient(ellipse at 100% 115%, color-mix(in srgb, var(--accent2) 16%, transparent), transparent 62%),
+    linear-gradient(140deg, var(--surface), var(--bg2) 73%);
   box-shadow: inset 0 1px var(--glass-highlight), var(--shadow);
+}
+
+.spotlight::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  background: repeating-radial-gradient(ellipse at -14% 113%, transparent 0 27px, var(--glass-highlight) 28px 29px, transparent 30px 42px);
+  mask-image: linear-gradient(105deg, #000, transparent 65%);
+  opacity: 0.32;
+  pointer-events: none;
+  content: "";
 }
 
 .header {
@@ -19,7 +34,7 @@
 }
 
 .header h3 {
-  font-size: 0.95rem;
+  font-size: clamp(1.05rem, 1.7vw, 1.35rem);
   font-weight: 700;
 }
 
@@ -34,7 +49,7 @@
 .actions > * {
   min-height: 42px;
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: 999px;
   padding: 8px 13px;
   color: var(--fg);
   font-size: 0.78rem;
@@ -52,7 +67,7 @@
 
 .body {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
   align-items: center;
   gap: clamp(14px, 3vw, 36px);
   border-top: 1px solid var(--border);
@@ -75,10 +90,11 @@
   grid-area: 1 / 1;
   min-width: 0;
   align-content: center;
-  padding: clamp(14px, 2vw, 24px);
+  padding: clamp(16px, 2.4vw, 30px);
   border: 1px solid var(--border);
-  border-radius: 18px;
-  background: var(--bg);
+  border-radius: 22px;
+  background: linear-gradient(150deg, color-mix(in srgb, var(--accent) 9%, var(--bg2)), var(--bg));
+  box-shadow: inset 0 1px 0 var(--glass-highlight);
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
 }
@@ -91,27 +107,114 @@
 .faces h4 {
   margin: 6px 0 10px;
   color: var(--fg);
-  font-size: clamp(1.38rem, 3.1vw, 2.3rem);
+  font-size: clamp(1.65rem, 3.35vw, 2.7rem);
   font-weight: 750;
   line-height: 1.1;
   letter-spacing: -0.035em;
   text-wrap: balance;
 }
 
-.faces p { color: var(--muted); font-size: 0.85rem; line-height: 1.65; }
+.faces p { color: var(--muted); font-size: 0.9rem; line-height: 1.65; }
 .faces .label { color: var(--accent2); font-size: 0.76rem; font-weight: 750; }
 
 .actions > * { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
-.actions > button { background: color-mix(in srgb, var(--accent) 11%, transparent); }
+.actions > a { background: color-mix(in srgb, var(--accent) 14%, var(--surface)); }
 .actions svg { color: var(--accent); }
 
 .preview {
   min-width: 0;
+  display: block;
   overflow: hidden;
   isolation: isolate;
-  border: 1px solid var(--border);
-  border-radius: 18px;
-  animation: previewIn 340ms ease-out both;
+  border: 1px solid color-mix(in srgb, var(--accent) 36%, var(--border));
+  border-radius: 22px;
+  box-shadow: 0 14px 32px color-mix(in srgb, var(--bg) 36%, transparent);
+  background: var(--bg);
+  animation: previewIn 440ms ease-out both;
+  transition: border-color 220ms ease;
+}
+
+.preview:hover { border-color: var(--accent); }
+
+.scene {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: end;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  padding: clamp(16px, 3vw, 34px);
+  background: #161913;
+}
+
+.artwork {
+  z-index: -2;
+  object-fit: cover;
+  animation: scenePan 4.4s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+.scene::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(112deg, transparent 30%, #f9e6ad24 50%, transparent 70%);
+  animation: sceneLight 3.3s ease-out both;
+  pointer-events: none;
+  content: "";
+}
+
+.scene::after {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background:
+    linear-gradient(180deg, #10130f35, transparent 26%, transparent 49%, #10130fea 100%),
+    linear-gradient(115deg, color-mix(in srgb, var(--accent) 14%, transparent), transparent 50%);
+  box-shadow: inset 0 1px 0 #fff3;
+  pointer-events: none;
+  content: "";
+}
+
+.sceneType { display: grid; gap: 8px; }
+
+.lettering {
+  color: #fff7e0ab;
+  font-family: var(--olive-heading, inherit);
+  font-size: clamp(1.55rem, 4vw, 3.65rem);
+  font-weight: var(--olive-heading-weight, 650);
+  line-height: 1;
+  letter-spacing: -0.055em;
+  animation: previewIn 570ms 120ms ease-out both;
+}
+
+.caption {
+  color: #fff8e8;
+  font-size: clamp(0.7rem, 1.25vw, 0.88rem);
+  font-weight: 650;
+}
+
+.previewArrow {
+  position: absolute;
+  inset: 16px 16px auto auto;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid #fff6df53;
+  border-radius: 50%;
+  color: #fff8e8;
+  background: #171b15a6;
+  backdrop-filter: blur(8px);
+  transition: background-color 220ms ease;
+}
+
+.preview:hover .previewArrow { background-color: #333827; }
+
+.selector button:focus-visible,
+.actions > :focus-visible,
+.preview:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
 }
 
 @keyframes previewIn {
@@ -119,8 +222,20 @@
   to { opacity: 1; transform: translateY(0); }
 }
 
+@keyframes scenePan {
+  from { transform: scale(1.1) translate(-1%, 1%); }
+  to { transform: scale(1); }
+}
+
+@keyframes sceneLight {
+  from { opacity: 0; transform: translateX(-65%); }
+  30% { opacity: 1; }
+  to { opacity: 0; transform: translateX(65%); }
+}
+
 @media (max-width: 760px) {
   .body { grid-template-columns: minmax(0, 1fr); }
+  .scene { aspect-ratio: 16 / 10; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -128,5 +243,8 @@
   .faces[data-flipped="true"],
   .back { transform: none; transition: none; }
   .faces > [aria-hidden="true"] { visibility: hidden; }
-  .preview { animation: none; }
+  .preview,
+  .artwork,
+  .lettering { animation: none; }
+  .scene::before { display: none; }
 }

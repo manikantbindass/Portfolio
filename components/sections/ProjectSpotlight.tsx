@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Rotate3D } from "lucide-react";
 import ProjectVisual from "@/components/ProjectVisual";
@@ -10,12 +11,31 @@ import styles from "./ProjectSpotlight.module.css";
 
 const pinnedProjects = projects.filter(({ slug }) => isProjectPinned(slug));
 
+const spotlightArtwork: Partial<Record<string, { src: string; lettering: string; caption: string }>> = {
+  dsa: {
+    src: "/projects/spotlight/algorithms.webp",
+    lettering: "Algorithms",
+    caption: "Solve, sync, and revisit",
+  },
+  chainpass: {
+    src: "/projects/spotlight/access.webp",
+    lettering: "Access",
+    caption: "Issue and verify event tickets",
+  },
+  "enterprise-rag": {
+    src: "/projects/spotlight/knowledge.webp",
+    lettering: "Knowledge",
+    caption: "Find answers with citations",
+  },
+};
+
 export default function ProjectSpotlight() {
   const [selected, setSelected] = useState(0);
   const [flipped, setFlipped] = useState(false);
   const project = pinnedProjects[selected];
 
   if (!project) return null;
+  const artwork = spotlightArtwork[project.slug];
 
   return (
     <section className={styles.spotlight} aria-labelledby="spotlight-heading">
@@ -76,7 +96,24 @@ export default function ProjectSpotlight() {
           prefetch={false}
           aria-label={`Preview ${project.title} case study`}
         >
-          <ProjectVisual project={project} showStudyBreak={false} />
+          {artwork ? (
+            <div className={styles.scene} aria-hidden="true">
+              <Image
+                className={styles.artwork}
+                src={artwork.src}
+                alt=""
+                fill
+                sizes="(max-width: 760px) 90vw, (max-width: 1440px) 45vw, 680px"
+              />
+              <div className={styles.sceneType}>
+                <span className={styles.lettering}>{artwork.lettering}</span>
+                <span className={styles.caption}>{artwork.caption}</span>
+              </div>
+              <span className={styles.previewArrow}><ArrowUpRight size={20} /></span>
+            </div>
+          ) : (
+            <ProjectVisual project={project} showStudyBreak={false} />
+          )}
         </Link>
       </div>
     </section>
