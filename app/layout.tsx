@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import "./olive-typography.css";
 import { StatsProvider } from "@/components/StatsProvider";
 import { MotionProvider } from "@/components/MotionProvider";
+import { oliveTypography, oliveTypographyKey } from "@/lib/olive-typography";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://portfolio-ten-omega-4ibkho6f7u.vercel.app"),
@@ -59,6 +61,7 @@ export default function RootLayout({
           href="https://fonts.googleapis.com/css2?family=Baskervville&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,400&display=swap"
           rel="stylesheet"
         />
+        <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400..700&family=Cormorant+Garamond:wght@400..700&family=DM+Sans:wght@400..800&family=DM+Serif+Display&family=Inter:wght@400..800&family=Manrope:wght@400..800&family=Playfair+Display:wght@400..700&family=Sora:wght@400..700&display=swap" rel="stylesheet" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="theme-color" content="#151210" />
         {/* FOUC prevention */}
@@ -73,6 +76,10 @@ export default function RootLayout({
               root.classList.toggle('dark', mode === 'dark' || (mode !== 'light' && prefersDark));
               var palette = localStorage.getItem('portfolio-palette');
               root.dataset.palette = palette === 'classic' || palette === 'premium' ? palette : 'warm';
+              var typography = localStorage.getItem(${JSON.stringify(oliveTypographyKey)});
+              if (${JSON.stringify(oliveTypography.map(({ id }) => id))}.includes(typography)) {
+                root.dataset.oliveType = typography;
+              }
             } catch {
               root.classList.toggle('dark', prefersDark);
             }

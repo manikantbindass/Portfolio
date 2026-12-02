@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Moon, Sun, Palette, Gem, Menu, X, ArrowUpRight } from "lucide-react";
 import type { PortfolioPalette } from "@/lib/appearance";
+import OliveTypographyPicker from "./OliveTypographyPicker";
 const links = [
   ["hero", "Home"],
   ["about", "About"],
@@ -101,6 +102,7 @@ export default function TopBar({
         >
           <Gem size={18} aria-hidden="true" />
         </button>
+        {palette === "premium" && <OliveTypographyPicker />}
         <Link className="button header-contact" href="/#contact">
           Let’s talk <ArrowUpRight size={14} />
         </Link>

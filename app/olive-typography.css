@@ -1,0 +1,57 @@
+:root[data-palette="premium"] {
+  --olive-heading: "Playfair Display", Georgia, serif;
+  --olive-body: "Manrope", system-ui, sans-serif;
+  --olive-heading-weight: 500;
+}
+
+:root[data-palette="premium"][data-olive-type="cormorant"] {
+  --olive-heading: "Cormorant Garamond", Georgia, serif;
+  --olive-body: "DM Sans", system-ui, sans-serif;
+  --olive-heading-weight: 600;
+}
+
+:root[data-palette="premium"][data-olive-type="dm-serif"] {
+  --olive-heading: "DM Serif Display", Georgia, serif;
+  --olive-body: "Plus Jakarta Sans", system-ui, sans-serif;
+  --olive-heading-weight: 400;
+}
+
+:root[data-palette="premium"][data-olive-type="bodoni"] {
+  --olive-heading: "Bodoni Moda", Georgia, serif;
+  --olive-body: "Inter", system-ui, sans-serif;
+}
+
+:root[data-palette="premium"][data-olive-type="sora"] {
+  --olive-heading: "Sora", system-ui, sans-serif;
+  --olive-heading-weight: 650;
+}
+
+[data-palette="premium"] :is(body, button, input, select, textarea, .button, [role="tab"]) {
+  font-family: var(--olive-body);
+}
+
+[data-palette="premium"] :is(h1, h2, h3, h4, h5, h6),
+[data-palette="premium"] #hero h1 {
+  font-family: var(--olive-heading);
+  font-weight: var(--olive-heading-weight);
+}
+
+[data-palette="premium"] #hero .font-mono {
+  font-family: var(--olive-body);
+}
+
+@media (max-width: 600px) {
+  [data-palette="premium"] .topbar {
+    left: 12px;
+    right: 12px;
+    padding-inline: 10px;
+  }
+
+  [data-palette="premium"] .header-actions {
+    gap: 4px;
+  }
+
+  [data-palette="premium"] .header-actions .icon-button {
+    width: 36px;
+  }
+}

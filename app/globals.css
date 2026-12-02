@@ -586,7 +586,6 @@
   --action-start: #ead3a4;
   --action-end: #ceb47e;
   --action-ink: var(--ink);
-  --display-serif: "Baskervville", Georgia, serif;
   --premium-wash: color-mix(in srgb, var(--sage-mist) 38%, var(--bg));
   --premium-edge: color-mix(in srgb, var(--accent-deep) 38%, var(--border));
 }
@@ -684,8 +683,7 @@ section {
   line-height: 1.13;
   font-weight: 700;
 }
-[data-palette="warm"] .section-heading,
-[data-palette="premium"] .section-heading {
+[data-palette="warm"] .section-heading {
   font-family: var(--display-serif);
   letter-spacing: -0.04em;
   font-weight: 400;
@@ -833,8 +831,7 @@ section {
   letter-spacing: -0.065em;
   max-width: 640px;
 }
-[data-palette="warm"] #hero h1,
-[data-palette="premium"] #hero h1 {
+[data-palette="warm"] #hero h1 {
   font-family: var(--display-serif);
   font-weight: 400;
   letter-spacing: -0.055em;
@@ -1444,8 +1441,7 @@ html:not(.dark) img[src*="simpleicons.org"][src$="ffffff"] {
   font-weight: 650;
   line-height: 1.1;
 }
-[data-palette="warm"] .case-title,
-[data-palette="premium"] .case-title {
+[data-palette="warm"] .case-title {
   font-family: var(--display-serif);
   letter-spacing: -0.045em;
   font-weight: 400;
