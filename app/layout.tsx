@@ -3,7 +3,6 @@ import "./globals.css";
 import "./olive-typography.css";
 import { StatsProvider } from "@/components/StatsProvider";
 import { MotionProvider } from "@/components/MotionProvider";
-import { oliveTypography, oliveTypographyKey } from "@/lib/olive-typography";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://portfolio-ten-omega-4ibkho6f7u.vercel.app"),
@@ -76,10 +75,6 @@ export default function RootLayout({
               root.classList.toggle('dark', mode === 'dark' || (mode !== 'light' && prefersDark));
               var palette = localStorage.getItem('portfolio-palette');
               root.dataset.palette = palette === 'classic' || palette === 'premium' ? palette : 'warm';
-              var typography = localStorage.getItem(${JSON.stringify(oliveTypographyKey)});
-              if (${JSON.stringify(oliveTypography.map(({ id }) => id))}.includes(typography)) {
-                root.dataset.oliveType = typography;
-              }
             } catch {
               root.classList.toggle('dark', prefersDark);
             }
