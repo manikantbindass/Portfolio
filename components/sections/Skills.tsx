@@ -142,8 +142,7 @@ export default function Skills() {
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ delay: i * 0.06, duration: 0.4 }}
                 whileHover={{ y: -3, scale: 1.01 }}
-                className="glass rounded-2xl p-5 border border-white/7 flex flex-col gap-3 items-center text-center group cursor-default"
-                style={{ borderColor: `color-mix(in srgb, ${cat.color} 15%, var(--border))` }}
+                className="skill-tile glass rounded-2xl p-5 flex flex-col gap-3 items-center text-center group cursor-default"
               >
                 {/* Icon container */}
                 <div

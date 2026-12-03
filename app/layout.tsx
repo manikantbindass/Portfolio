@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import "./olive-typography.css";
+import "./portfolio-design.css";
 import { StatsProvider } from "@/components/StatsProvider";
 import { MotionProvider } from "@/components/MotionProvider";
 

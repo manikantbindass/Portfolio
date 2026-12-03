@@ -27,6 +27,27 @@
 .detail h4 { margin-top: 10px; font-size: 14px; font-weight: 650; }
 .detail p { margin-block: 10px 14px; color: var(--muted); font-size: 12px; line-height: 1.8; }
 .detail a { display: inline-flex; align-items: center; gap: 6px; color: var(--accent); font-size: 11px; }
+
+.detail { box-shadow: inset 3px 0 var(--raised-edge); }
+.stepNumber { background: var(--raised-surface); }
+.steps button[aria-pressed="true"] .stepNumber { background: var(--action-fill); color: var(--action-ink); }
+.steps li:has(button[aria-pressed="true"])::after { background: var(--accent); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .summary > :is(h3, p),
+  .detailContent { animation: workflowReveal 420ms var(--motion-ease) both; }
+  .steps li:has(button[aria-pressed="true"])::after { animation: workflowFlow 480ms var(--motion-ease) both; transform-origin: top; }
+}
+
+@keyframes workflowReveal {
+  from { opacity: .45; translate: -6px 0; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+@keyframes workflowFlow {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
 @media (max-width: 900px) {
   .heading { align-items: start; flex-direction: column; gap: 18px; }
   .intro { max-width: 560px; }

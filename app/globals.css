@@ -479,12 +479,12 @@
   --ink: #060913;
   --accent-light: #a78bfa;
   --accent-deep: #6366f1;
-  --neutral: #a4afc3;
+  --neutral: #c1cadb;
   --ink-soft: #0b1120;
   --bg: #f7f9fd;
   --bg2: #eef2fa;
   --fg: #101a30;
-  --muted: #4b5870;
+  --muted: #3c4860;
   --accent: #4f46e5;
   --accent2: #7440c7;
   --teal: #087f82;
@@ -526,7 +526,7 @@
   --bg: var(--paper);
   --bg2: #efe5d8;
   --fg: var(--ink-soft);
-  --muted: #64554b;
+  --muted: #534438;
   --accent: #744d38;
   --accent2: #80553f;
   --teal: #62574d;
@@ -545,7 +545,7 @@
   --bg: var(--ink);
   --bg2: var(--ink-soft);
   --fg: var(--paper);
-  --muted: #c7b9ad;
+  --muted: #dbcdc0;
   --accent: var(--accent-light);
   --accent2: #ce9f80;
   --teal: #c7b7a8;
@@ -573,7 +573,7 @@
   --bg: var(--paper);
   --bg2: #e7e7d9;
   --fg: var(--ink);
-  --muted: #5e5547;
+  --muted: #524a3b;
   --accent: #4a593f;
   --accent2: #715527;
   --teal: #405f49;
@@ -594,7 +594,7 @@
   --bg: var(--ink);
   --bg2: var(--ink-soft);
   --fg: var(--paper);
-  --muted: #cbbba7;
+  --muted: #ded3bf;
   --accent: var(--accent-light);
   --accent2: #b8c5a5;
   --teal: var(--sage-mist);
@@ -1019,22 +1019,30 @@ section {
   line-height: 1.9;
   margin-top: 26px;
 }
-.language-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 24px;
-}
-.language-list p {
-  width: 100%;
-  font-size: 10px;
+.language-chart { margin-top: 22px; }
+.language-chart p {
+  margin-bottom: 12px;
+  font-size: 12px;
   color: var(--muted);
 }
-.language-list span {
-  font-size: 11px;
-  border: 1px solid var(--border);
-  padding: 6px 10px;
-  border-radius: 6px;
+.language-chart ul { display: grid; gap: 8px; }
+.language-chart li {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(44px, 3fr) minmax(2ch, auto);
+  gap: 10px;
+  align-items: center;
+  color: var(--fg);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.language-chart li strong { text-align: end; }
+.language-chart-track { height: 6px; border-radius: 99px; overflow: hidden; background: var(--raised-edge); }
+.language-chart-track > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  transform-origin: left;
+  background: linear-gradient(90deg, var(--accent), var(--teal));
 }
 .contribution-card {
   border-radius: 22px;

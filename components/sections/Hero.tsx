@@ -1,6 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
 import Image from "next/image";
 import styles from "./Hero.module.css";
 import { usePortfolioStats } from "@/components/StatsProvider";
@@ -13,49 +12,7 @@ const ROLES = [
   "Backend and DevSecOps",
 ];
 
-function useTypewriter(words: string[], speed = 80, pause = 2200) {
-  const reduced = useReducedMotion();
-  const [state, setState] = useState({ word: 0, char: 0, deleting: false });
-  useEffect(() => {
-    if (reduced) return;
-    const current = words[state.word];
-    const done = !state.deleting && state.char === current.length;
-    const timer = setTimeout(
-      () => {
-        setState((s) => {
-          if (!s.deleting && s.char === current.length)
-            return { ...s, deleting: true };
-          if (s.deleting && s.char === 0)
-            return {
-              word: (s.word + 1) % words.length,
-              char: 0,
-              deleting: false,
-            };
-          return { ...s, char: s.char + (s.deleting ? -1 : 1) };
-        });
-      },
-      done ? pause : state.deleting ? speed / 2 : speed,
-    );
-    return () => clearTimeout(timer);
-  }, [state, words, speed, pause, reduced]);
-  return reduced ? words[0] : words[state.word].slice(0, state.char);
-}
-
-const stagger = {
-  hidden: {},
-  show: { transition: { staggerChildren: 0.12, delayChildren: 0.3 } },
-};
-const fadeUp = {
-  hidden: { opacity: 0, y: 30 },
-  show: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.7, ease: "easeOut" as const },
-  },
-};
-
 export default function Hero() {
-  const role = useTypewriter(ROLES);
   const { lc } = usePortfolioStats();
   const quickStats = [
     { label: "Projects showcased", value: String(projects.length), color: "var(--accent)" },
@@ -73,12 +30,7 @@ export default function Hero() {
         <span className={styles.orbitRing} />
         <span className={styles.orbitRing} />
       </div>
-      <motion.div
-        className={styles.portrait}
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.8, ease: "easeOut" }}
-      >
+      <div className={styles.portrait}>
         <Image
           src="/profile-hero-cutout.webp"
           alt="Manikant Kumar"
@@ -88,27 +40,23 @@ export default function Hero() {
           className={styles.portraitImage}
           sizes="(max-width: 900px) 100vw, 70vw"
         />
-      </motion.div>
+      </div>
+      <div className={styles.apertureLight} aria-hidden="true" />
       <div className={styles.scrim} aria-hidden="true" />
 
       <div className={styles.layout}>
         {/* ── LEFT: Text ── */}
-        <motion.div
-          variants={stagger}
-          initial="hidden"
-          animate="show"
-          className={`${styles.copy} flex flex-col items-start gap-5`}
-        >
+        <div className={styles.copy}>
           {/* Badge */}
-          <motion.div variants={fadeUp}>
+          <div>
             <div className={`${styles.availability} inline-flex items-center gap-2 glass px-4 py-2 rounded-full text-xs font-semibold text-[var(--muted)]`}>
               <span className="w-2 h-2 rounded-full bg-[var(--teal)] animate-pulse-soft" />
               Available for freelance &amp; full-time
             </div>
-          </motion.div>
+          </div>
 
           {/* Name */}
-          <motion.div variants={fadeUp}>
+          <div>
             <p className="section-label mb-2">Hello, I&apos;m</p>
             <h1
               id="hero-heading"
@@ -116,35 +64,33 @@ export default function Hero() {
             >
               Manikant <span className="gradient-text">Kumar</span>
             </h1>
-          </motion.div>
+          </div>
 
-          {/* Typewriter role */}
-          <motion.div variants={fadeUp} className={`${styles.role} flex items-center`}>
-            <span className="font-mono text-base sm:text-lg font-semibold text-[var(--accent2)]">
-              {role}
-              <span className="inline-block w-0.5 h-5 bg-[var(--accent2)] ml-1 animate-blink align-middle" />
-            </span>
-          </motion.div>
+          <div className={styles.role}>
+            <p>{ROLES[0]}</p>
+            <ul aria-label="Additional roles">
+              {ROLES.slice(1).map((role) => <li key={role}>{role}</li>)}
+            </ul>
+          </div>
 
           {/* Tagline */}
-          <motion.p
-            variants={fadeUp}
+          <p
             className="text-[var(--muted)] leading-relaxed max-w-lg"
             style={{ fontSize: "1.05rem" }}
           >
             I build AI-powered applications, thoughtful backend systems, and
             useful web experiences. Explore the code, architecture, and
             decisions behind my work.
-          </motion.p>
+          </p>
 
-          <motion.ul variants={fadeUp} className={styles.focusAreas} aria-label="Engineering focus">
+          <ul className={styles.focusAreas} aria-label="Engineering focus">
             <li><Sparkles size={14} aria-hidden /> Applied AI</li>
             <li><Braces size={14} aria-hidden /> Full Stack</li>
             <li><Network size={14} aria-hidden /> Web3</li>
-          </motion.ul>
+          </ul>
 
           {/* CTAs */}
-          <motion.div variants={fadeUp} className="flex flex-wrap gap-3">
+          <div className="flex flex-wrap gap-3">
             <motion.a
               href="#projects"
               data-magnetic
@@ -184,13 +130,10 @@ export default function Hero() {
             >
               Contact Me
             </motion.a>
-          </motion.div>
+          </div>
 
           {/* Quick stats */}
-          <motion.div
-            variants={fadeUp}
-            className={styles.quickStats}
-          >
+          <div className={styles.quickStats}>
             {quickStats.map((s) => (
               <div
                 key={s.label}
@@ -207,10 +150,9 @@ export default function Hero() {
                 </span>
               </div>
             ))}
-          </motion.div>
+          </div>
           <a href="#stats" className={styles.statsSource}>{lc.source} · Data sources &amp; verification <ArrowRight size={11} aria-hidden /></a>
           <motion.button
-            variants={fadeUp}
             onClick={() => window.dispatchEvent(new CustomEvent("openChatbot"))}
             className={`${styles.assistant} glass`}
             whileHover={{ y: -2 }}
@@ -221,7 +163,7 @@ export default function Hero() {
             <ArrowRight size={14} aria-hidden />
           </motion.button>
 
-        </motion.div>
+        </div>
 
       </div>
 

@@ -19,30 +19,40 @@ export default function DifficultyChart({ stats }: { stats: LCStats }) {
   const isInView = useInView(chartRef, { once: true, amount: 0.35 });
   const { total } = stats;
   const hasSolved = total > 0;
-  const easyEnd = hasSolved ? (stats.easy / total) * 100 : 0;
-  const mediumEnd = hasSolved ? ((stats.easy + stats.medium) / total) * 100 : 0;
+  const toShare = (value: number) => hasSolved ? (value / total) * 100 : 0;
+  const offsets = { easy: 0, medium: toShare(stats.easy), hard: toShare(stats.easy + stats.medium) };
   const current = difficulties.find(({ key }) => key === selected);
   const count = current ? stats[current.key] : total;
-  const share = hasSolved ? Math.round((count / total) * 100) : 0;
-  const ringStyle = {
-    "--easy-end": `${easyEnd}%`,
-    "--medium-end": `${mediumEnd}%`,
-    ...Object.fromEntries(difficulties.map(({ key, color }) => [
-      `--chart-${key}`,
-      !selected || selected === key ? color : `color-mix(in srgb, ${color} 28%, var(--bg2))`,
-    ])),
-  } as CSSProperties;
+  const share = Math.round(toShare(count));
 
   return (
     <article ref={chartRef} className={styles.chart} aria-labelledby="difficulty-chart-title">
       <div className={styles.donut}>
-        <div
-          className={styles.ring}
-          data-visible={isInView}
-          data-empty={!hasSolved}
-          style={ringStyle}
-          aria-hidden="true"
-        />
+        <svg className={styles.gauge} data-visible={isInView} viewBox="0 0 240 240" aria-hidden="true">
+          <circle className={styles.track} cx="120" cy="120" r="95" />
+          <g transform="rotate(-90 120 120)">
+            {difficulties.filter(({ key }) => stats[key] > 0).map(({ key, color }) => {
+              const length = toShare(stats[key]);
+              const gap = Math.min(1, length * 0.22);
+
+              return (
+                <circle
+                  key={key}
+                  className={styles.segment}
+                  data-muted={selected !== null && selected !== key}
+                  data-highlighted={selected === key}
+                  cx="120"
+                  cy="120"
+                  r="95"
+                  pathLength="100"
+                  stroke={color}
+                  strokeDasharray={`${length - gap} ${100 - length + gap}`}
+                  strokeDashoffset={-(offsets[key] + gap / 2)}
+                />
+              );
+            })}
+          </g>
+        </svg>
         <div className={styles.center} aria-live="polite">
           <span>{current ? `${share}%` : count}</span>
           <span>{current ? `${current.label} · ${count} solved` : "problems solved"}</span>
@@ -63,6 +73,7 @@ export default function DifficultyChart({ stats }: { stats: LCStats }) {
               <span className={styles.dot} style={{ background: color }} aria-hidden="true" />
               <span>{label}</span>
               <strong>{stats[key]}</strong>
+              <span className={styles.share} aria-hidden="true" style={{ "--share": `${toShare(stats[key])}%`, "--segment-color": color } as CSSProperties} />
             </button>
           ))}
         </div>

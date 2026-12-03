@@ -34,22 +34,24 @@ export default async function ResumePage({
         <Link href="/#resumes" className="back-link">
           ← All resumes
         </Link>
-        <p className="section-label">Manikant Kumar · PDF resume</p>
-        <h1 className="section-heading">{r.title}</h1>
-        <p className="section-intro">{r.description}</p>
-        <div className="resume-actions">
-          <a className="button primary" href={r.file} download>
-            Download PDF ↓
-          </a>
-          <a
-            className="button"
-            href={r.file}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Open PDF in new tab ↗
-          </a>
-        </div>
+        <header className="document-cover">
+          <p className="section-label">Manikant Kumar · PDF resume</p>
+          <h1 className="section-heading">{r.title}</h1>
+          <p className="section-intro">{r.description}</p>
+          <div className="resume-actions">
+            <a className="button primary" href={r.file} download>
+              Download PDF ↓
+            </a>
+            <a
+              className="button"
+              href={r.file}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Open PDF in new tab ↗
+            </a>
+          </div>
+        </header>
         <object
           className="pdf-viewer glass"
           data={r.file}

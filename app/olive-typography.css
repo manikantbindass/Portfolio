@@ -40,7 +40,3 @@
   font-family: var(--olive-heading);
   font-weight: var(--olive-heading-weight);
 }
-
-[data-palette="premium"] #hero .font-mono {
-  font-family: var(--olive-body);
-}

@@ -8,7 +8,6 @@ export default function Footer() {
   return (
     <footer
       className="portfolio-footer relative border-t border-white/6 py-10"
-      style={{ background: "var(--bg)" }}
     >
       <nav className="footer-section-links" aria-label="Explore the portfolio">
         <a href="#projects">Projects</a>

@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 import CustomCursor from "@/components/layout/CustomCursor";
 import FloatingDock from "@/components/layout/FloatingDock";
 import SocialRail from "@/components/layout/SocialRail";
@@ -20,6 +21,23 @@ import BuildStudio from "@/components/sections/BuildStudio";
 import PortfolioFAQ from "@/components/sections/PortfolioFAQ";
 
 export default function Home() {
+  const main = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    if (!main.current || !("IntersectionObserver" in window)) return;
+
+    const observer = new IntersectionObserver((entries) => {
+      for (const { target, isIntersecting } of entries) {
+        if (!isIntersecting) continue;
+        target.setAttribute("data-chapter-visible", "");
+        observer.unobserve(target);
+      }
+    }, { rootMargin: "0px 0px -12% 0px" });
+
+    main.current.querySelectorAll(":scope > .section-pad, :scope > footer").forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <>
       <a className="skip-link" href="#main-content">
@@ -35,7 +53,7 @@ export default function Home() {
       <FloatingDock />
 
       {/* Content */}
-      <main id="main-content" className="w-full overflow-x-hidden">
+      <main ref={main} id="main-content" className="w-full overflow-x-hidden">
         <Hero />
         <About />
         <Projects />

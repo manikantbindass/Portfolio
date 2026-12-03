@@ -132,9 +132,10 @@
 .availability { color: var(--teal); padding-top: 4px; }
 .statusDot { width: 7px; height: 7px; border-radius: 50%; background: var(--teal); box-shadow: 0 0 0 4px var(--about-chip); flex-shrink: 0; }
 .groupLabel { margin-bottom: 16px; padding-left: 4px; font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
-.experience { padding: 24px; border-radius: 24px; }
+.experience { padding: 24px; border-radius: 24px; border-inline-start-color: var(--raised-edge); }
 .experience [data-about-scene] { --scene-art-width: 55%; --scene-art-min: 200px; --scene-art-right: -15px; }
-.timelineDot { flex: 0 0 9px; height: 9px; margin-top: 5px; border-radius: 50%; border: 1px solid var(--about-edge); background: linear-gradient(135deg, var(--accent), var(--accent2)); box-shadow: 0 0 0 5px var(--about-chip); }
+.timelineDot { flex: 0 0 9px; height: 9px; margin-top: 5px; border-radius: 50%; border: 1px solid var(--about-edge); background: linear-gradient(135deg, var(--accent), var(--accent2)); box-shadow: 0 0 0 5px var(--raised-edge); }
+.timelineDot::after { content: ""; position: absolute; top: 15px; left: 4px; width: 1px; height: 68px; background: linear-gradient(var(--accent), transparent); opacity: .62; }
 .certification { padding: 18px 20px; border-radius: 22px; min-height: 104px; }
 .certification [data-about-scene] { --scene-art-width: 160px; --scene-art-min: 160px; --scene-art-right: -8px; }
 .award { display: grid; place-items: center; flex: 0 0 40px; height: 40px; border: 1px solid var(--about-line); border-radius: 14px; color: var(--accent); background: var(--about-chip); }

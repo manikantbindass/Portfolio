@@ -27,6 +27,8 @@ function Source({
 }
 export default function Stats() {
   const { lc, gh } = usePortfolioStats();
+  const languages = gh.languages ?? [];
+  const mostRepos = Math.max(1, ...languages.map(({ count }) => count));
   const contributionColor = {
     classic: "818cf8",
     warm: "795541",
@@ -75,7 +77,7 @@ export default function Stats() {
                     <motion.div
                       initial={{ width: 0 }}
                       whileInView={{
-                        width: `${(Number(count) / lc.total) * 100}%`,
+                        width: `${lc.total ? (Number(count) / lc.total) * 100 : 0}%`,
                       }}
                       viewport={{ once: true }}
                       style={{
@@ -121,14 +123,26 @@ export default function Stats() {
               {gh.followers} followers · Code, experiments, and project
               documentation.
             </p>
-            {gh.languages && gh.languages.length > 0 && (
-              <div className="language-list">
-                <p>Primary language by non-fork public repository</p>
-                {gh.languages.map((l) => (
-                  <span key={l.name}>
-                    {l.name} <strong>{l.count}</strong>
-                  </span>
-                ))}
+            {languages.length > 0 && (
+              <div className="language-chart">
+                <p id="language-chart-title">Primary language by non-fork public repository</p>
+                <ul aria-labelledby="language-chart-title">
+                  {languages.map(({ name, count }) => (
+                    <li key={name}>
+                      <span>{name}</span>
+                      <span className="language-chart-track" aria-hidden="true">
+                        <motion.span
+                          initial={{ scaleX: 0 }}
+                          whileInView={{ scaleX: 1 }}
+                          viewport={{ once: true }}
+                          transition={{ duration: 0.55, ease: "easeOut" }}
+                          style={{ width: `${(count / mostRepos) * 100}%` }}
+                        />
+                      </span>
+                      <strong>{count}</strong>
+                    </li>
+                  ))}
+                </ul>
               </div>
             )}
             <Source {...gh} />

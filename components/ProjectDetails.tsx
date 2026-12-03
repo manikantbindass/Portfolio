@@ -102,6 +102,7 @@ export default function ProjectDetails({ project: p }: { project: Project }) {
         ))}
       </div>
       <section
+        key={active}
         className={`glass case-panel${active === 3 ? " case-panel--technology" : ""}`}
         role="tabpanel"
         id={`panel-${active}`}
@@ -428,11 +429,14 @@ export default function ProjectDetails({ project: p }: { project: Project }) {
               </button>
             </div>
             <Image
+              key={p.screenshots[image].src}
+              className="gallery-frame"
               src={p.screenshots[image].src}
               alt={p.screenshots[image].caption}
               width={1800}
               height={1100}
               sizes="95vw"
+              onLoad={(event) => { event.currentTarget.dataset.ready = ""; }}
             />
             <p>{p.screenshots[image].caption}</p>
           </>

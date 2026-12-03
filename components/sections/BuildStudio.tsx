@@ -64,7 +64,7 @@ export default function BuildStudio() {
         </div>
 
         <div id="build-workspace" role="tabpanel" aria-labelledby={`build-tab-${active}`} className={`${styles.workspace} glass`} tabIndex={0}>
-          <div className={styles.summary}>
+          <div className={styles.summary} key={`summary-${track.slug}`}>
             <span className={styles.kicker}><Layers3 size={14} aria-hidden /> Project walkthrough</span>
             <h3>{project.title}</h3>
             <p>{project.solution}</p>
@@ -85,13 +85,15 @@ export default function BuildStudio() {
                 </li>
               ))}
             </ol>
-            <div className={styles.detail} aria-live="polite" aria-atomic="true">
-              <span className={styles.detailLabel}>Implementation detail · {String(step + 1).padStart(2, "0")}</span>
-              <h4>{feature.title}</h4>
-              <p>{feature.description}</p>
-              <a href={`${project.github}/blob/${project.sourceCommit}/${feature.source}`} target="_blank" rel="noopener noreferrer">
-                Read the source <ArrowUpRight size={13} aria-hidden /><span className="sr-only"> for {feature.title}</span>
-              </a>
+            <div aria-live="polite" aria-atomic="true" className={styles.detail}>
+              <div className={styles.detailContent} key={step}>
+                <span className={styles.detailLabel}>Implementation detail · {String(step + 1).padStart(2, "0")}</span>
+                <h4>{feature.title}</h4>
+                <p>{feature.description}</p>
+                <a href={`${project.github}/blob/${project.sourceCommit}/${feature.source}`} target="_blank" rel="noopener noreferrer">
+                  Read the source <ArrowUpRight size={13} aria-hidden /><span className="sr-only"> for {feature.title}</span>
+                </a>
+              </div>
             </div>
           </div>
         </div>

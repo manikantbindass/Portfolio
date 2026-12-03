@@ -14,7 +14,7 @@ const links = [
 
 export default function FloatingDock() {
   const [active, setActive] = useState("#hero");
-  const [visible, setVisible] = useState(true);
+  const [visible, setVisible] = useState(false);
   const [hovered, setHovered] = useState<string | null>(null);
   const lastY = useRef(0);
 
@@ -22,27 +22,24 @@ export default function FloatingDock() {
   useEffect(() => {
     const onScroll = () => {
       const y = window.scrollY;
-      setVisible(y < lastY.current || y < 80);
+      setVisible(y > 80 && y < lastY.current);
       lastY.current = y;
     };
     window.addEventListener("scroll", onScroll, { passive: true });
 
-    const obs: IntersectionObserver[] = [];
+    const observer = new IntersectionObserver((entries) => {
+      for (const { target, isIntersecting } of entries) {
+        if (isIntersecting) setActive(`#${target.id}`);
+      }
+    }, { rootMargin: "-22% 0px -77% 0px" });
+
     links.forEach(({ href }) => {
       const el = document.querySelector(href);
-      if (!el) return;
-      const o = new IntersectionObserver(
-        ([e]) => {
-          if (e.isIntersecting) setActive(href);
-        },
-        { threshold: 0.4, rootMargin: "-80px 0px -40% 0px" },
-      );
-      o.observe(el);
-      obs.push(o);
+      if (el) observer.observe(el);
     });
     return () => {
       window.removeEventListener("scroll", onScroll);
-      obs.forEach((o) => o.disconnect());
+      observer.disconnect();
     };
   }, []);
 
@@ -93,6 +90,7 @@ export default function FloatingDock() {
                     onMouseEnter={() => setHovered(href)}
                     onMouseLeave={() => setHovered(null)}
                     aria-label={label}
+                    aria-current={isActive ? "location" : undefined}
                     className={`relative flex items-center justify-center w-10 h-10 rounded-xl transition-all duration-200 hover:scale-110 active:scale-95 ${
                       isActive
                         ? "text-[var(--action-ink)]"

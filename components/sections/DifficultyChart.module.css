@@ -11,12 +11,12 @@
   gap: clamp(22px, 5vw, 70px);
   margin-top: 24px;
   padding: clamp(20px, 4vw, 42px);
-  border: 1px solid color-mix(in srgb, var(--accent) 24%, var(--border));
-  border-radius: 24px;
+  border: 1px solid var(--raised-edge);
+  border-radius: 28px;
   background:
     radial-gradient(ellipse at 5% 20%, color-mix(in srgb, var(--teal) 10%, transparent), transparent 60%),
     radial-gradient(ellipse at 86% 100%, color-mix(in srgb, var(--accent) 10%, transparent), transparent 70%),
-    var(--bg2);
+    linear-gradient(145deg, var(--raised-surface), var(--bg));
   box-shadow: inset 0 1px var(--glass-highlight), var(--shadow);
 }
 
@@ -26,32 +26,40 @@
   display: grid;
   place-items: center;
   isolation: isolate;
-  width: min(100%, 230px);
+  width: min(100%, 260px);
   aspect-ratio: 1;
   border-radius: 50%;
-  background: color-mix(in srgb, var(--fg) 9%, var(--bg2));
-  box-shadow: 0 0 0 8px color-mix(in srgb, var(--accent) 7%, transparent);
 }
 
-.ring,
+.donut::before,
 .donut::after {
   position: absolute;
   border-radius: inherit;
   pointer-events: none;
 }
 
-.ring {
+.donut::before {
+  content: "";
   inset: 0;
-  background: conic-gradient(
-    var(--chart-easy) 0 var(--easy-end),
-    var(--chart-medium) var(--easy-end) var(--medium-end),
-    var(--chart-hard) var(--medium-end) 100%
-  );
-  mask-image: conic-gradient(black var(--difficulty-chart-angle, 360deg), transparent 0);
+  background: repeating-conic-gradient(var(--accent) 0 0.6deg, transparent .6deg 7.5deg);
+  mask-image: radial-gradient(closest-side, transparent 94%, #000 95%);
+  opacity: .46;
 }
 
-.ring[data-empty="true"] { background: none; }
-.ring[data-visible="true"] { animation: chartSweep 950ms cubic-bezier(0.2, 0.7, 0.3, 1) both; }
+.gauge {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  mask-image: conic-gradient(black var(--difficulty-chart-angle, 360deg), transparent 0);
+  overflow: visible;
+}
+
+.gauge circle { fill: none; }
+.track { stroke: var(--raised-edge); stroke-width: 15; }
+.segment { stroke-width: 17; transition: opacity 250ms ease, stroke-width 380ms var(--motion-ease); }
+.segment[data-muted="true"] { opacity: .24; }
+.segment[data-highlighted="true"] { stroke-width: 23; }
+.gauge[data-visible="true"] { animation: chartSweep 950ms var(--motion-ease) both; }
 
 @keyframes chartSweep {
   from { --difficulty-chart-angle: 0deg; }
@@ -60,9 +68,9 @@
 
 .donut::after {
   content: "";
-  inset: 12%;
-  background: var(--bg2);
-  box-shadow: inset 0 0 24px color-mix(in srgb, var(--accent) 12%, transparent);
+  inset: 19%;
+  background: var(--bg);
+  box-shadow: inset 0 0 24px color-mix(in srgb, var(--accent) 11%, transparent), 0 0 0 1px var(--raised-edge);
 }
 
 .center {
@@ -103,8 +111,8 @@
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
   gap: 10px;
-  min-height: 44px;
-  padding: 8px 12px;
+  min-height: 54px;
+  padding: 10px 12px;
   border: 1px solid var(--border);
   border-radius: 12px;
   background: var(--surface);
@@ -123,6 +131,30 @@
 
 .legend strong { font-variant-numeric: tabular-nums; }
 .dot { width: 10px; height: 10px; border-radius: 50%; }
+.share {
+  grid-column: 2 / -1;
+  height: 3px;
+  margin-top: -3px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--raised-edge);
+}
+
+.share::before {
+  content: "";
+  display: block;
+  width: var(--share);
+  height: 100%;
+  background: var(--segment-color);
+  border-radius: inherit;
+}
+
+.chart:has(.gauge[data-visible="true"]) .share::before { animation: shareDraw 800ms var(--motion-ease) both; transform-origin: left; }
+
+@keyframes shareDraw {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
 
 @media (max-width: 630px) {
   .chart { grid-template-columns: minmax(0, 1fr); padding-top: 28px; }
@@ -130,6 +162,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ring[data-visible="true"] { animation: none; }
-  .legend button { transition: none; }
+  .gauge[data-visible="true"],
+  .chart:has(.gauge[data-visible="true"]) .share::before { animation: none; }
+  .legend button,
+  .segment { transition: none; }
 }
