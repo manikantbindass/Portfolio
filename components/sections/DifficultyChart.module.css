@@ -6,7 +6,7 @@
 
 .chart {
   display: grid;
-  grid-template-columns: minmax(200px, 0.48fr) minmax(0, 1fr);
+  grid-template-columns: minmax(220px, 0.58fr) minmax(0, 1fr);
   align-items: center;
   gap: clamp(22px, 5vw, 70px);
   margin-top: 24px;
@@ -26,7 +26,7 @@
   display: grid;
   place-items: center;
   isolation: isolate;
-  width: min(100%, 260px);
+  width: min(100%, 296px);
   aspect-ratio: 1;
   border-radius: 50%;
 }
@@ -59,6 +59,16 @@
 .segment { stroke-width: 17; transition: opacity 250ms ease, stroke-width 380ms var(--motion-ease); }
 .segment[data-muted="true"] { opacity: .24; }
 .segment[data-highlighted="true"] { stroke-width: 23; }
+.marker {
+  transform-box: view-box;
+  transform-origin: 50% 50%;
+  transform: rotate(var(--marker-angle));
+  stroke-width: 3px;
+  stroke-linecap: round;
+  opacity: 0;
+  transition: transform 560ms var(--motion-ease), opacity 240ms ease;
+}
+.marker[data-active="true"] { opacity: 1; }
 .gauge[data-visible="true"] { animation: chartSweep 950ms var(--motion-ease) both; }
 
 @keyframes chartSweep {
@@ -129,6 +139,8 @@
   background: color-mix(in srgb, var(--accent) 13%, var(--surface));
 }
 
+.legend button[aria-pressed="true"] { box-shadow: inset 3px 0 var(--accent); }
+
 .legend strong { font-variant-numeric: tabular-nums; }
 .dot { width: 10px; height: 10px; border-radius: 50%; }
 .share {
@@ -165,5 +177,6 @@
   .gauge[data-visible="true"],
   .chart:has(.gauge[data-visible="true"]) .share::before { animation: none; }
   .legend button,
+  .marker,
   .segment { transition: none; }
 }

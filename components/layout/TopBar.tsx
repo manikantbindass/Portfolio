@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useId, useState } from "react";
+import { motion } from "framer-motion";
 import { Moon, Sun, Palette, Gem, Menu, X, ArrowUpRight } from "lucide-react";
 import type { PortfolioPalette } from "@/lib/appearance";
 import FullscreenButton from "./FullscreenButton";
@@ -30,6 +31,7 @@ export default function TopBar({
 }) {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState("hero");
+  const indicatorId = useId();
   const paletteLabel = palette === "warm" ? "Switch to classic palette" : "Switch to warm palette";
   useEffect(() => {
     const obs = new IntersectionObserver(
@@ -71,6 +73,14 @@ export default function TopBar({
             aria-current={active === id ? "location" : undefined}
           >
             {label}
+            {active === id && (
+              <motion.span
+                aria-hidden="true"
+                className="header-current-line"
+                layoutId={indicatorId}
+                transition={{ type: "spring", stiffness: 380, damping: 37 }}
+              />
+            )}
           </a>
         ))}
       </nav>

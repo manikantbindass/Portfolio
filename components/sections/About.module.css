@@ -4,7 +4,7 @@
   --about-scene-wash: color-mix(in srgb, var(--bg) 86%, transparent);
   --about-scene-wash-soft: color-mix(in srgb, var(--bg) 62%, transparent);
   --about-panel: color-mix(in srgb, var(--bg) 82%, transparent);
-  --about-edge: var(--border);
+  --about-edge: var(--raised-edge);
   --about-inset: var(--glass-highlight);
   --about-chip: color-mix(in srgb, var(--accent) 6%, transparent);
   --about-line: var(--border);
@@ -16,7 +16,7 @@
 
 :global(.dark) .section {
   --about-scene-opacity: 0.4;
-  --about-panel: color-mix(in srgb, var(--bg2) 82%, transparent);
+  --about-panel: color-mix(in srgb, var(--bg) 88%, transparent);
 }
 :global([data-palette="classic"]) .section {
   --about-scene-wash: rgba(247, 250, 255, 0.85);
@@ -32,7 +32,7 @@
   --about-scene-wash: rgba(9, 15, 29, 0.85);
   --about-scene-wash-soft: rgba(9, 15, 29, 0.72);
   --about-panel: rgba(13, 19, 33, 0.68);
-  --about-edge: rgba(235, 238, 245, 0.18);
+  --about-edge: var(--raised-edge);
   --about-inset: rgba(255, 255, 255, 0.14);
   --about-chip: rgba(255, 255, 255, 0.065);
   --about-line: rgba(235, 238, 245, 0.16);

@@ -19,6 +19,9 @@
     radial-gradient(ellipse at 16% 10%, var(--premium-wash), transparent 57%),
     linear-gradient(146deg, var(--bg), var(--bg2));
 }
+.hero:global(#hero) {
+  border-bottom: 1px solid var(--raised-edge);
+}
 .portrait {
   position: absolute;
   z-index: 0;
@@ -84,7 +87,7 @@
   position: absolute;
   inset: 3% 17%;
   color: var(--accent);
-  border: 1px solid color-mix(in srgb, currentColor 33%, transparent);
+  border: 1px solid color-mix(in srgb, currentColor 63%, transparent);
   border-radius: 48% 48% 10% 10% / 34% 34% 8% 8%;
   box-shadow: 0 0 28px color-mix(in srgb, currentColor 11%, transparent);
   transform: rotate(-13deg);
@@ -113,7 +116,6 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .portrait { animation: portraitAperture 1.25s cubic-bezier(.2,.72,.28,1) both; }
   .apertureLight { animation: apertureLight 1.5s 180ms ease-out both; }
   .copy > * { animation: heroCopyIn 550ms var(--motion-ease) both; }
   .copy > :nth-child(n+3) { animation-delay: 90ms; }
@@ -123,11 +125,6 @@
 @keyframes heroCopyIn {
   from { opacity: .68; translate: 0 9px; }
   to { opacity: 1; translate: 0 0; }
-}
-
-@keyframes portraitAperture {
-  0% { clip-path: polygon(47% 0, 53% 0, 61% 100%, 40% 100%); opacity: .38; transform: scale(1.045); }
-  100% { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); opacity: 1; transform: scale(1); }
 }
 
 @keyframes apertureLight {

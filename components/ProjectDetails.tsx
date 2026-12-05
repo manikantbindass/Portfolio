@@ -430,7 +430,7 @@ export default function ProjectDetails({ project: p }: { project: Project }) {
             </div>
             <Image
               key={p.screenshots[image].src}
-              className="gallery-frame"
+              data-image-reveal
               src={p.screenshots[image].src}
               alt={p.screenshots[image].caption}
               width={1800}

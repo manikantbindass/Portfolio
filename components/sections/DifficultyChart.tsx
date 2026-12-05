@@ -24,6 +24,7 @@ export default function DifficultyChart({ stats }: { stats: LCStats }) {
   const current = difficulties.find(({ key }) => key === selected);
   const count = current ? stats[current.key] : total;
   const share = Math.round(toShare(count));
+  const markerAngle = current ? (offsets[current.key] + toShare(count) / 2) * 3.6 : 0;
 
   return (
     <article ref={chartRef} className={styles.chart} aria-labelledby="difficulty-chart-title">
@@ -52,6 +53,15 @@ export default function DifficultyChart({ stats }: { stats: LCStats }) {
               );
             })}
           </g>
+          <line
+            className={styles.marker}
+            data-active={Boolean(current && count)}
+            x1="120"
+            x2="120"
+            y1="1"
+            y2="15"
+            style={{ "--marker-angle": `${markerAngle}deg`, stroke: current?.color } as CSSProperties}
+          />
         </svg>
         <div className={styles.center} aria-live="polite">
           <span>{current ? `${share}%` : count}</span>

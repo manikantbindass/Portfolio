@@ -30,7 +30,7 @@ export default function Hero() {
         <span className={styles.orbitRing} />
         <span className={styles.orbitRing} />
       </div>
-      <div className={styles.portrait}>
+      <div className={styles.portrait} data-image-reveal>
         <Image
           src="/profile-hero-cutout.webp"
           alt="Manikant Kumar"
@@ -39,6 +39,10 @@ export default function Hero() {
           fetchPriority="high"
           className={styles.portraitImage}
           sizes="(max-width: 900px) 100vw, 70vw"
+          onLoad={(event) => {
+            const frame = event.currentTarget.parentElement;
+            if (frame) frame.dataset.ready = "";
+          }}
         />
       </div>
       <div className={styles.apertureLight} aria-hidden="true" />

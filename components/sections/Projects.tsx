@@ -90,6 +90,7 @@ export default function Projects() {
         <div className="project-grid">
           {filtered.map((p, i) => (
             <motion.article
+              layout="position"
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-20px" }}

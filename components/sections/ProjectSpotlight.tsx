@@ -104,6 +104,8 @@ export default function ProjectSpotlight() {
                 alt=""
                 fill
                 sizes="(max-width: 760px) 90vw, (max-width: 1440px) 45vw, 680px"
+                data-image-reveal
+                onLoad={(event) => { event.currentTarget.dataset.ready = ""; }}
               />
               <div className={styles.sceneType}>
                 <span className={styles.lettering}>{artwork.lettering}</span>
